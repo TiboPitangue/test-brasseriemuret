@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 generate_guide.py)",
+      "Bash(open \"/Users/tibo/Desktop/visibilité locale/guide-vscode-github-netlify.pdf\")"
+    ]
+  }
+}

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide de mise en ligne – Votre site web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8f7f4;
+      color: #1a1a18;
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 56px 64px;
+      border-top: 4px solid #c9a04a;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #e8e4dc;
+      gap: 20px;
+    }
+    .header-left h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a1a18;
+      margin-bottom: 4px;
+    }
+    .header-left p {
+      font-size: .875rem;
+      color: #888;
+    }
+    .badge {
+      background: #c9a04a;
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Intro */
+    .intro {
+      background: #fdf9f2;
+      border-left: 3px solid #c9a04a;
+      padding: 16px 20px;
+      margin-bottom: 40px;
+      font-size: .9rem;
+      color: #555;
+      line-height: 1.7;
+    }
+    .intro strong { color: #1a1a18; }
+
+    /* Steps */
+    .section-label {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #c9a04a;
+      margin-bottom: 24px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .step:last-of-type { margin-bottom: 0; }
+
+    .step-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #c9a04a;
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1a1a18;
+    }
+    .step-body p {
+      font-size: .875rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+    .step-body p:last-child { margin-bottom: 0; }
+
+    .url-box {
+      display: inline-block;
+      background: #f2efe8;
+      border: 1px solid #ddd8cc;
+      padding: 6px 14px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #1a1a18;
+      letter-spacing: .02em;
+      margin: 4px 0;
+    }
+
+    .tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f2efe8;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-size: .82rem;
+      color: #666;
+      line-height: 1.6;
+    }
+    .tip::before {
+      content: "💡";
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e8e4dc;
+      margin: 40px 0;
+    }
+
+    /* Google section */
+    .google-steps {
+      counter-reset: g;
+    }
+    .g-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0ece4;
+      font-size: .875rem;
+      color: #444;
+    }
+    .g-step:last-child { border-bottom: none; }
+    .g-step::before {
+      counter-increment: g;
+      content: counter(g);
+      background: #1a1a18;
+      color: #fff;
+      min-width: 22px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .g-step span { flex: 1; }
+
+    /* Recap */
+    .recap {
+      background: #1a1a18;
+      color: #f5f0e8;
+      padding: 28px 32px;
+      margin-top: 40px;
+    }
+    .recap h3 {
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #c9a04a;
+      margin-bottom: 16px;
+    }
+    .recap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .recap-item {
+      font-size: .85rem;
+      color: #ccc;
+    }
+    .recap-item strong { color: #fff; display: block; font-size: .78rem; }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid #e8e4dc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .75rem;
+      color: #aaa;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { padding: 40px 48px; box-shadow: none; }
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 32px 24px; }
+      .header { flex-direction: column; }
+      .recap-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Mettre votre site en ligne</h1>
+      <p>Guide étape par étape — environ 20 minutes</p>
+    </div>
+    <div class="badge">Guide livraison</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro">
+    Votre site est prêt. Ce guide vous explique comment le mettre en ligne en 3 étapes simples, sans compétences techniques. <strong>Coût total : environ 10 € par an</strong> pour le nom de domaine. L'hébergement est gratuit.
+  </div>
+
+  <!-- Étape 1 -->
+  <p class="section-label">Les 3 étapes</p>
+
+  <div class="step">
+    <div class="step-number">1</div>
+    <div class="step-body">
+      <h3>Créer un compte Netlify (hébergement gratuit)</h3>
+      <p>Netlify est la plateforme qui va héberger votre site, sans aucun frais.</p>
+      <div class="url-box">netlify.com</div>
+      <p>Cliquez sur <strong>"Sign up"</strong>, créez un compte avec votre adresse e-mail. C'est gratuit et sans carte bancaire.</p>
+      <div class="tip">Gardez bien votre identifiant et mot de passe, vous en aurez besoin pour mettre à jour votre site plus tard.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">2</div>
+    <div class="step-body">
+      <h3>Déposer votre site sur Netlify</h3>
+      <p>Une fois connecté sur Netlify, rendez-vous sur la page <strong>"Sites"</strong>. Vous verrez une zone avec le texte :</p>
+      <p style="font-style:italic;color:#888;">"Drag and drop your site output folder here"</p>
+      <p>Glissez-déposez simplement le <strong>dossier</strong> qu'on vous a livré (celui qui contient le fichier <code style="background:#f2efe8;padding:2px 6px;font-size:.82rem;">index.html</code>) dans cette zone.</p>
+      <p>Netlify met votre site en ligne <strong>automatiquement en moins d'une minute</strong>. Vous obtenez une adresse temporaire du type <code style="background:#f2efe8;padding:2px 6px;font-size:.82rem;">nom-aleatoire.netlify.app</code>.</p>
+      <div class="tip">Testez que le site s'affiche bien en cliquant sur ce lien avant de passer à l'étape suivante.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">3</div>
+    <div class="step-body">
+      <h3>Acheter votre nom de domaine et le connecter</h3>
+      <p>Le nom de domaine, c'est votre adresse personnalisée (ex. <code style="background:#f2efe8;padding:2px 6px;font-size:.82rem;">monrestaurant.fr</code>). Sans ça, votre site existe mais avec une adresse peu mémorable.</p>
+      <p><strong>Où acheter :</strong></p>
+      <div class="url-box">ovhcloud.com</div>
+      <p>Recherchez votre nom de domaine (ex. "monrestaurant"), choisissez l'extension <strong>.fr</strong> ou <strong>.com</strong>, et finalisez l'achat (~10 €/an).</p>
+      <p style="margin-top:12px;"><strong>Comment connecter à Netlify :</strong></p>
+      <p>Sur Netlify → votre site → <strong>"Domain settings"</strong> → <strong>"Add custom domain"</strong> → entrez votre domaine. Netlify vous donnera 2 adresses DNS à copier dans votre compte OVH (section "Zone DNS"). Le site sera accessible sous votre domaine en moins de 24h.</p>
+      <div class="tip">Si vous êtes bloqué sur cette étape, une recherche YouTube "connecter domaine OVH à Netlify" montre la manipulation en 3 minutes.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Google My Business -->
+  <p class="section-label">Lier votre site à Google (bouton "Site web")</p>
+
+  <p style="font-size:.875rem;color:#555;margin-bottom:20px;">Une fois votre site en ligne, ajoutez-le à votre fiche Google pour qu'il apparaisse sur les recherches et Google Maps.</p>
+
+  <div class="google-steps">
+    <div class="g-step"><span>Allez sur&nbsp;<strong>business.google.com</strong> et connectez-vous avec le compte Google lié à votre fiche restaurant.</span></div>
+    <div class="g-step"><span>Dans le menu de gauche, cliquez sur <strong>"Infos"</strong>.</span></div>
+    <div class="g-step"><span>Trouvez le champ <strong>"Site web"</strong> et cliquez sur le crayon pour le modifier.</span></div>
+    <div class="g-step"><span>Collez l'adresse de votre site (ex. <code style="background:#f2efe8;padding:2px 6px;font-size:.82rem;">monrestaurant.fr</code>) et cliquez sur <strong>"Appliquer"</strong>.</span></div>
+    <div class="g-step"><span>Le bouton <strong>"Site web"</strong> apparaît sur votre fiche Google sous <strong>24 à 48h</strong>.</span></div>
+  </div>
+
+  <!-- Récap coûts -->
+  <div class="recap">
+    <h3>Récapitulatif des coûts annuels</h3>
+    <div class="recap-grid">
+      <div class="recap-item">
+        <strong>Hébergement (Netlify)</strong>
+        Gratuit
+      </div>
+      <div class="recap-item">
+        <strong>Nom de domaine .fr</strong>
+        ~10 € / an
+      </div>
+      <div class="recap-item">
+        <strong>HTTPS (cadenas sécurisé)</strong>
+        Inclus automatiquement
+      </div>
+      <div class="recap-item">
+        <strong>Mises à jour du site</strong>
+        Glisser-déposer à nouveau
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>Ce guide vous a été remis avec la livraison de votre site web.</span>
+    <span>Des questions ? Contactez votre prestataire.</span>
+  </div>
+
+</div>
+</body>
+</html>
